@@ -1,4 +1,5 @@
 import staticPlugin from "@elysiajs/static";
+import { isProduction } from "@server/env.ts";
 import { Elysia, file } from "elysia";
 import { CacheControl, cacheControl } from "elysiajs-cdn-cache";
 
@@ -8,11 +9,13 @@ export const SpaAdminController = new Elysia({
 })
 	.use(cacheControl("Cache-Control"))
 	.use(
-		staticPlugin({
-			prefix: "/",
-			assets: "public/admin",
-			alwaysStatic: true,
-		}),
+		isProduction
+			? staticPlugin({
+					prefix: "/",
+					assets: "public/admin",
+					alwaysStatic: true,
+				})
+			: new Elysia(),
 	)
 	.get("/*", ({ cacheControl }) => {
 		cacheControl.set(

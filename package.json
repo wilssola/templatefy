@@ -21,7 +21,7 @@
     "ci:lint": "turbo run ci:lint",
     "ci:lint:fix": "turbo run ci:lint:fix",
     "dev": "bun run docker:dev && turbo run dev",
-    "docker:dev": "docker compose -f docker-compose.dev.yml up -d --build",
+    "docker:dev": "docker compose -f docker-compose.dev.yml up -d --build --wait",
     "turbo:update": "bunx --bun @turbo/codemod@latest update"
   },
   "dependencies": {
