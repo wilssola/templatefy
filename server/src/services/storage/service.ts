@@ -8,7 +8,7 @@ import { Settings } from "@server/const";
 import { env } from "@server/env";
 import { isMetadataImg, isMetadataPdf } from "@server/utils/metadata";
 import ShortUniqueId from "short-unique-id";
-import { s3 } from "./index.ts";
+import { s3 } from "@server/services/storage/index.ts";
 
 export class StorageService {
 	private readonly bucket: string;

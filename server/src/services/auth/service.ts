@@ -1,7 +1,7 @@
 import cors from "@elysiajs/cors";
 import { env } from "@server/env.ts";
 import Elysia from "elysia";
-import { auth } from "./index.ts";
+import { auth } from "@server/services/auth/index.ts";
 
 export const AuthService = new Elysia({ name: "auth-service" })
 	.use(

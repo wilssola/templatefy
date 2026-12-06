@@ -1,4 +1,4 @@
-import { cache } from "./index.ts";
+import { cache } from "@server/services/cache/index.ts";
 
 export class CacheService {
 	constructor() {

@@ -16,7 +16,7 @@
  *   bun scripts/build/copy.ts server     # Copy server build to root dist
  */
 
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import chalk from "chalk";
 import { program } from "commander";
@@ -79,7 +79,11 @@ function copyClientBuild(): void {
 	const spinner = ora(chalk.blue(buildConfig.client.description)).start();
 
 	try {
-		cleanDirectory(buildConfig.client.target);
+		// server/public/.gitignore e versionado: remove so os artefatos
+		const { target } = buildConfig.client;
+		for (const item of existsSync(target) ? readdirSync(target) : []) {
+			if (item !== ".gitignore") cleanDirectory(join(target, item));
+		}
 		ensureDirectory(buildConfig.client.target);
 		copyDirectory(buildConfig.client.source, buildConfig.client.target);
 

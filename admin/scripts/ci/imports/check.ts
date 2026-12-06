@@ -24,7 +24,7 @@ import { program } from "commander";
 import ora from "ora";
 
 const ALLOWED_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx"];
-const FORBIDDEN_IMPORT_REGEX = /import.*from\s*["']@(shared|server)\/[^"']*/g;
+const FORBIDDEN_IMPORT_REGEX = /import.*from\s*["']@(shared|server)\/[^"']*/;
 
 interface ImportError {
 	file: string;

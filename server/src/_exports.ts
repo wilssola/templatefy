@@ -1,4 +1,4 @@
-import type { app } from "./app.ts";
+import type { app } from "@server/app.ts";
 
 export type ElysiaApp = typeof app;
 

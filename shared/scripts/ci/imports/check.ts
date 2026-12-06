@@ -24,7 +24,7 @@ import { program } from "commander";
 import ora from "ora";
 
 const ALLOWED_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx"];
-const RELATIVE_IMPORT_REGEX = /import.*from\s*['"]\.[./]/g;
+const RELATIVE_IMPORT_REGEX = /import.*from\s*['"]\.[./]/;
 
 interface ImportError {
 	file: string;

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc -b && vite build",
-    "build:copy": "bun --bun ../scripts/build/copy.ts client",
+    "build:copy": "bun --bun ../scripts/build/copy.ts admin",
     "ci": "bun ci && biome ci && tsc -b && bun run ci:imports:check",
     "ci:fix": "bun run ci:check:fix && bun run ci:format:fix && bun run ci:lint:fix && bun run ci:imports:fix",
     "ci:check": "biome check",

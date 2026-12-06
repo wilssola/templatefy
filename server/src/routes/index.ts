@@ -1,5 +1,5 @@
 import Elysia from "elysia";
-import { healthRoute } from "./health/health-route.ts";
+import { healthRoute } from "@server/routes/health/health-route.ts";
 
 export const Routes = new Elysia({
 	name: "routes",

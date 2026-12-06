@@ -69,31 +69,27 @@ program.action(async () => {
 				entries: { idx: number; tag: string }[];
 			};
 
-			const sortedIdxs = journal.entries.sort(
-				({ idx }, { idx: idx2 }) => idx - idx2,
-			);
-			const highestIdx = sortedIdxs[sortedIdxs.length - 1]?.idx;
-
-			if (highestIdx === undefined) {
+			if (journal.entries.length === 0) {
 				spinner.fail("Malformed _journal.json");
 				process.exit(1);
 			}
+
+			// Compare by journal tag: works with both index and timestamp prefixes
+			const tags = new Set(journal.entries.map(({ tag }) => tag));
+			const prefixes = new Set(journal.entries.map(({ tag }) => tag.split("_")[0]));
 
 			// Find unused migrations and snapshots
 			const files = fs.readdirSync(config.out).sort();
 			const snapshotFiles = fs.readdirSync(path.join(config.out, "meta")).sort();
 
-			const unusedMigrations = files.filter((filename) => {
-				if (!filename.endsWith(".sql")) return false;
-				const [idx] = filename.split("_");
-				return !idx || parseInt(idx) > highestIdx;
-			});
+			const unusedMigrations = files.filter(
+				(filename) => filename.endsWith(".sql") && !tags.has(filename.slice(0, -4)),
+			);
 
-			const unusedSnapshots = snapshotFiles.filter((filename) => {
-				if (filename === "_journal.json") return false;
-				const [idx] = filename.split("_");
-				return !idx || parseInt(idx) > highestIdx;
-			});
+			const unusedSnapshots = snapshotFiles.filter(
+				(filename) =>
+					filename !== "_journal.json" && !prefixes.has(filename.split("_")[0] ?? ""),
+			);
 
 			// Delete unused files
 			for (const unusedMigration of unusedMigrations) {
@@ -107,7 +103,7 @@ program.action(async () => {
 			}
 
 			spinner.succeed(
-				`Migration conflicts resolved (highest idx: ${chalk.green(highestIdx)})`,
+				`Migration conflicts resolved (${chalk.green(tags.size)} migrations kept)`,
 			);
 
 			console.log(chalk.green("\n🎉 Merge conflict resolution complete!"));

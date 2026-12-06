@@ -3,11 +3,11 @@ import { SQLI } from "@server/security/sqli.ts";
 import { logger } from "@tqman/nice-logger";
 import { Elysia } from "elysia";
 import pc from "picocolors";
-import { Controllers } from "./controllers/index.ts";
-import { env } from "./env.ts";
-import { Jobs } from "./jobs/index.ts";
-import { Routes } from "./routes/index.ts";
-import { XSS } from "./security/xss.ts";
+import { Controllers } from "@server/controllers/index.ts";
+import { env } from "@server/env.ts";
+import { Jobs } from "@server/jobs/index.ts";
+import { Routes } from "@server/routes/index.ts";
+import { XSS } from "@server/security/xss.ts";
 
 export const app = new Elysia({
 	sanitize: (value) => Bun.escapeHTML(value),
