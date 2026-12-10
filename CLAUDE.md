@@ -37,7 +37,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 1. **Type-safe API Communication**: Uses Eden Treaty client in `shared/src/lib/app.ts` for fully typed API calls from frontends to Elysia backend
 
-2. **Authentication**: Better Auth with plugins (admin, 2FA, email OTP, organizations) configured in `server/src/services/auth/index.ts`. Frontend auth clients in `shared/src/lib/auth.ts`
+2. **Authentication**: Better Auth with plugins (admin, 2FA, email OTP, organizations) configured in `server/src/services/auth/index.ts`. Frontend auth clients in `shared/src/lib/auth.ts`. Protect routes with the `AuthService` macros from `server/src/services/auth/service.ts`: `{ auth: true }` requires a session, `{ admin: true }` requires the admin role. `AUTH_SECRET` is mandatory in production (`services/auth/secret.ts`)
 
 3. **Database**: Drizzle ORM with PostgreSQL, schemas in `server/src/db/schemas/`, auto-migration on server start
 
@@ -49,7 +49,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
    - Server serves built frontends as static files
 
 **Server Structure:**
-- `src/app.ts` - Main Elysia app with middleware (XSS, SQLI protection, logging)
+- `src/app.ts` - Main Elysia app with middleware (logging, server timing). Input is not sanitized: Drizzle parameterizes queries and React escapes on render
 - `src/routes/` - API route definitions
 - `src/controllers/` - Route handlers
 - `src/services/` - Business logic (auth, email, storage)
@@ -68,7 +68,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - All workspaces use Bun as runtime and package manager
 - Biome handles all code formatting/linting (replaces ESLint/Prettier)
 - Docker Compose provides PostgreSQL and Redis for development
-- Server auto-runs migrations on startup
+- Server auto-runs migrations on startup; the build copies `server/drizzle/` to `dist/drizzle/` next to the binary (override with `MIGRATIONS_DIR`)
+- Tests use `bun test` (`*.test.ts` next to the code, run with `bun run test` in `server/`) and run as part of `bun run ci`
 - Build artifacts are copied into server/public/ for unified deployment
 - Environment variables configured per workspace
 - Better Auth provides comprehensive authentication with multiple plugins

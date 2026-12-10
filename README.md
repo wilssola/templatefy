@@ -21,7 +21,6 @@ templatefy/
 ├── client/         # Aplicação cliente (React + Vite)
 ├── server/         # API backend (Elysia.js)
 ├── shared/         # Componentes e tipos compartilhados
-├── terraform/      # Infraestrutura como código
 └── docker-compose.dev.yml
 ```
 
@@ -75,8 +74,10 @@ bun install
 
 ### Configuração do Ambiente
 
-1. Configure as variáveis de ambiente necessárias no servidor
+1. Copie `server/.env.example` para `server/.env` e ajuste os valores
 2. Configure o banco de dados PostgreSQL (via Docker Compose)
+
+Em produção (`NODE_ENV=production`, que é o padrão), o servidor não sobe sem um `AUTH_SECRET` próprio com pelo menos 32 caracteres. Gere um com `bun run auth:secret` dentro de `server/`. Em desenvolvimento, sem `AUTH_SECRET`, é usado um segredo fixo só para uso local.
 
 ### Executar em Desenvolvimento
 
@@ -144,12 +145,20 @@ bun run db:push            # Push schema para dev
 bun run db:studio          # Abrir Drizzle Studio
 ```
 
+As migrações rodam automaticamente quando o servidor sobe. O build copia `server/drizzle/` para `dist/drizzle/`, ao lado do binário; para usar outra pasta, defina `MIGRATIONS_DIR`.
+
+### Testes
+
+```bash
+# Dentro do workspace server/
+bun run test               # Roda os testes (não precisam de banco)
+```
+
 ## 🚀 Deploy
 
 O projeto inclui:
 - **Dockerfile** para containerização
-- **Terraform** para infraestrutura
-- Build otimizado com minificação
+- Build otimizado com minificação: `bun run build` gera `dist/` com o binário `server`, o `public/` dos SPAs e o `drizzle/` das migrações
 
 ## 🔧 Funcionalidades
 

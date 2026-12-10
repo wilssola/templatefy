@@ -1,6 +1,7 @@
 import { Settings } from "@server/const";
 import { db } from "@server/db";
 import { env, isProduction } from "@server/env.ts";
+import { resolveAuthSecret } from "@server/services/auth/secret.ts";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import {
@@ -46,7 +47,7 @@ export const auth = betterAuth({
 			: []),
 	],
 	trustedOrigins: [env.ORIGIN, env.SPA_CLIENT_ORIGIN, env.SPA_ADMIN_ORIGIN],
-	secret: env.AUTH_SECRET,
+	secret: resolveAuthSecret(env.AUTH_SECRET, isProduction),
 	session: {
 		expiresIn: Settings.SESSION_EXPIRATION,
 	},

@@ -1,9 +1,11 @@
 import { runApp } from "@server/app.ts";
 import { runMigrate } from "@server/db/migrations.ts";
+import { npmVersion as DRIZZLE_VERSION } from "drizzle-orm/version";
+import elysiaPackage from "elysia/package.json" with { type: "json" };
 import pc from "picocolors";
 
-const DRIZZLE_VERSION = import.meta.require("drizzle-orm/package.json").version;
-const ELYSIA_VERSION = import.meta.require("elysia/package.json").version;
+// Static imports are inlined at build time, so the compiled binary does not need node_modules
+const ELYSIA_VERSION = elysiaPackage.version;
 
 async function main() {
 	const startTime = performance.now();

@@ -39,8 +39,9 @@ const buildConfig = {
 	server: {
 		source: join(rootDir, "server", "dist"),
 		publicSource: join(rootDir, "server", "public"),
+		migrationsSource: join(rootDir, "server", "drizzle"),
 		target: join(rootDir, "dist"),
-		description: "Server build + public/ → root dist/",
+		description: "Server build + public/ + drizzle/ → root dist/",
 	},
 };
 
@@ -118,6 +119,13 @@ function copyServerBuild(): void {
 		// Clean and prepare target directory
 		cleanDirectory(buildConfig.server.target);
 		ensureDirectory(buildConfig.server.target);
+
+		// The compiled binary looks for migrations in drizzle/ next to itself. They go
+		// into server/dist first, because the root build:copy copies that folder again.
+		copyDirectory(
+			buildConfig.server.migrationsSource,
+			join(buildConfig.server.source, "drizzle"),
+		);
 
 		// Copy server executable and dist files
 		copyDirectory(buildConfig.server.source, buildConfig.server.target);

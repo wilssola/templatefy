@@ -47,13 +47,15 @@ const envDTO = Type.Object({
     SPA_CLIENT_ORIGIN: Type.String({ default: "http://localhost:5173" }),
     SPA_ADMIN_ORIGIN: Type.String({ default: "http://localhost:5174" }),
 
-    AUTH_SECRET: Type.String({
-        default: "auth-secret-123456789",
-    }),
+    // Required in production (see services/auth/secret.ts). Generate with `bun run auth:secret`.
+    AUTH_SECRET: Type.Optional(Type.String()),
 
     DATABASE_URL: Type.String({
         default: "postgresql://postgres:postgres@localhost:5432/payconductor",
     }),
+
+    // Optional override for the Drizzle migrations folder (see db/migrations.ts)
+    MIGRATIONS_DIR: Type.Optional(Type.String()),
 
     CACHE_URL: Type.String({
         default: "redis://localhost:6379",

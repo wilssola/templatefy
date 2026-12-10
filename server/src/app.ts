@@ -1,5 +1,4 @@
 import serverTiming from "@elysiajs/server-timing";
-import { SQLI } from "@server/security/sqli.ts";
 import { logger } from "@tqman/nice-logger";
 import { Elysia } from "elysia";
 import pc from "picocolors";
@@ -7,11 +6,10 @@ import { Controllers } from "./controllers/index.ts";
 import { env } from "./env.ts";
 import { Jobs } from "./jobs/index.ts";
 import { Routes } from "./routes/index.ts";
-import { XSS } from "./security/xss.ts";
 
-export const app = new Elysia({
-	sanitize: (value) => Bun.escapeHTML(value),
-})
+// Input is stored as received. Drizzle parameterizes every query (no SQL injection via values)
+// and React escapes on render; escape explicitly only where raw HTML is produced (e.g. emails).
+export const app = new Elysia()
 	.use(
 		logger({
 			mode: "live",
@@ -20,8 +18,6 @@ export const app = new Elysia({
 		}),
 	)
 	.use(serverTiming())
-	.use(XSS())
-	.use(SQLI())
 	.use(Jobs)
 	.use(Controllers)
 	.use(Routes);

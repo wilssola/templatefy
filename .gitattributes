@@ -1,0 +1,2 @@
+# Biome exige LF; sem isto, o Git no Windows (core.autocrlf=true) grava CRLF e o CI local falha
+* text=auto eol=lf
